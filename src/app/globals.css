@@ -1,26 +1,322 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------
+   Lioréa Lounge — design tokens
+
+   Visual language: warm glass + gold hairlines on light grounds,
+   dark translucent editorial panels as anchors.
+   Champagne (#9F7F46) is sampled directly from the Lioréa wordmark.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-ivory: #f7f4ee;
+  --color-ivory-100: #fbf9f5;
+  --color-surface: #eee8de;
+  --color-surface-deep: #e5dccd;
+  --color-blush: #efe3db;
+  --color-blush-deep: #e7d6cc;
+  --color-ink: #171715;
+  --color-ink-soft: #23211d;
+  --color-champagne: #9f7f46;
+  --color-champagne-light: #c2a473;
+  --color-champagne-pale: #ddc79b;
+  --color-muted: #736c62;
+  --color-muted-light: #a09788;
+  --color-line: #ded5c6;
+  --color-line-dark: #35332d;
+
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-liorea: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-tile: 1.25rem;
+  --radius-card: 1.75rem;
+  --radius-frame: 2.25rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    min-width: 0;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-champagne);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Small letterspaced label used for eyebrows, nav and buttons. */
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  /* Wide, airy letterspacing — the "Antique Parian" display treatment. */
+  .tracked {
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+  }
+
+  .shell {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    max-width: 90rem;
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .shell {
+      padding-inline: 4rem;
+    }
+  }
+
+  /* ---------- Glass surfaces ---------- */
+
+  /* Frosted panel for use over photography. Opacity is kept high enough that
+     body copy stays legible over both light and dark parts of an image. */
+  .glass {
+    background: linear-gradient(
+      142deg,
+      rgba(255, 255, 255, 0.94),
+      rgba(251, 249, 245, 0.86)
+    );
+    backdrop-filter: blur(22px) saturate(1.15);
+    -webkit-backdrop-filter: blur(22px) saturate(1.15);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 32px 70px -42px rgba(23, 23, 21, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  /* Dark translucent panel — the reference's night-side treatment. */
+  .glass-dark {
+    background: linear-gradient(
+      142deg,
+      rgba(45, 42, 36, 0.78),
+      rgba(23, 23, 21, 0.55)
+    );
+    backdrop-filter: blur(22px) saturate(1.1);
+    -webkit-backdrop-filter: blur(22px) saturate(1.1);
+    border: 1px solid rgba(221, 199, 155, 0.2);
+    box-shadow:
+      0 46px 100px -55px rgba(0, 0, 0, 0.95),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+
+  /* Opaque warm card for flat ivory grounds, where blur would be wasted. */
+  .card-soft {
+    background: linear-gradient(150deg, #ffffff, var(--color-ivory-100) 70%);
+    border: 1px solid rgba(222, 213, 198, 0.85);
+    box-shadow: 0 26px 60px -44px rgba(23, 23, 21, 0.55);
+  }
+
+  /* ---------- Gold ---------- */
+
+  .btn-gold {
+    background: linear-gradient(
+      100deg,
+      #ecd6ab 0%,
+      #c6a577 34%,
+      #a58150 62%,
+      #dcc094 100%
+    );
+    color: #1a1613;
+    box-shadow: 0 16px 36px -16px rgba(159, 127, 70, 0.8);
+    transition:
+      box-shadow 0.5s var(--ease-liorea),
+      filter 0.5s var(--ease-liorea);
+  }
+
+  .btn-gold:hover,
+  .btn-gold:focus-visible {
+    filter: brightness(1.07);
+    box-shadow: 0 22px 46px -16px rgba(159, 127, 70, 0.95);
+  }
+
+  .text-gold {
+    background: linear-gradient(100deg, #edd9b3, #c2a473 42%, #e3cda1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hairline that fades out at both ends. */
+  .rule-gold {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(194, 164, 115, 0.65),
+      transparent
+    );
+  }
+
+  /* ---------- Ambient warmth ---------- */
+
+  /* Soft bokeh-like glow, drawn in CSS so it costs nothing to ship. */
+  .glow-warm::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        44rem 28rem at 12% 8%,
+        rgba(221, 199, 155, 0.28),
+        transparent 62%
+      ),
+      radial-gradient(
+        38rem 26rem at 92% 78%,
+        rgba(231, 214, 204, 0.5),
+        transparent 60%
+      );
+  }
+
+  .glow-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        40rem 26rem at 15% 15%,
+        rgba(159, 127, 70, 0.2),
+        transparent 62%
+      ),
+      radial-gradient(
+        34rem 24rem at 85% 85%,
+        rgba(194, 164, 115, 0.14),
+        transparent 60%
+      );
+  }
+
+  /* Partial gold ring behind circular imagery. */
+  .arc-gold {
+    background: conic-gradient(
+      from 200deg,
+      transparent 0deg,
+      rgba(221, 199, 155, 0.15) 40deg,
+      rgba(194, 164, 115, 0.85) 130deg,
+      rgba(237, 217, 179, 0.95) 190deg,
+      rgba(159, 127, 70, 0.35) 250deg,
+      transparent 300deg
+    );
+  }
+
+  /* Editorial link underline that draws in from the left. */
+  .link-underline {
+    position: relative;
+  }
+
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.28em;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-liorea);
+  }
+
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after,
+  .link-underline[data-active="true"]::after,
+  .group:hover .link-underline::after,
+  .group:focus-visible .link-underline::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Scroll reveal — content is always present in the DOM and readable
+   without JS; the class only animates it in. */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.9s var(--ease-liorea),
+    transform 0.9s var(--ease-liorea);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Hide scrollbars on horizontal rails without losing scrollability. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
