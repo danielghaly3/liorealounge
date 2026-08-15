@@ -44,7 +44,15 @@ export default function Hero() {
           className="absolute inset-0 bg-[radial-gradient(38rem_26rem_at_18%_82%,rgba(159,127,70,0.3),transparent_65%)]"
         />
 
-        <div className="shell relative w-full pt-32 pb-40 sm:pb-44 lg:pb-56">
+        {/* Dissolves the image into the ivory ground so the hero and the
+            section beneath it meet without a seam. Kept shorter than the
+            content's bottom padding so it never washes over the type. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent via-ivory/50 to-ivory sm:h-44 lg:h-56"
+        />
+
+        <div className="shell relative w-full pt-32 pb-44 sm:pb-48 lg:pb-60">
           <div className="max-w-4xl">
             <p className="label flex items-center gap-3 text-champagne-pale">
               <span aria-hidden className="h-px w-10 bg-champagne-pale/60" />
@@ -83,9 +91,12 @@ export default function Hero() {
               </button>
             </div>
 
-            <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ivory/55">
+            <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ivory/70">
               <span className="whitespace-nowrap">Mayfield Road, Brampton</span>
-              <span aria-hidden className="text-champagne-pale/60">
+              <span
+                aria-hidden
+                className="hidden text-champagne-pale/60 sm:inline"
+              >
                 ·
               </span>
               <span className="whitespace-nowrap">Open 7 days, 10am – 8pm</span>
@@ -131,6 +142,14 @@ export default function Hero() {
           })}
         </ul>
       </div>
+
+      {/* Soft fade into the next section — eliminates the hard edge.
+          Must resolve to the same value Intro opens with (ivory): ending on a
+          blush tint here reintroduced a visible step at the section join. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-0 bottom-0 left-0 z-0 h-32 bg-gradient-to-b from-transparent to-ivory sm:h-40"
+      />
     </section>
   );
 }
