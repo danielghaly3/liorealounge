@@ -56,7 +56,7 @@ export default function Hero() {
               <br />
               &amp; aesthetics
               <br />
-              <span className="italic text-ivory/90">— refined.</span>
+              <span className="italic text-ivory/90">refined.</span>
             </h1>
 
             <p className="mt-8 max-w-xl text-base leading-relaxed text-ivory/80 sm:text-lg">
